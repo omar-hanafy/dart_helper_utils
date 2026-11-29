@@ -1,7 +1,7 @@
 {
   "name": "dart-helper-utils",
   "displayName": "Dart Helper Utils",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "description": "Package-specific skills for the dart_helper_utils Dart package: exact utility APIs (strings, maps, collections, dates, intl formatting), async timing tools (Debouncer, throttle, stream transformers), the v5-to-v6 and v6-to-v7 migrations, and version upgrades.",
   "author": {
     "name": "Omar Hanafy",

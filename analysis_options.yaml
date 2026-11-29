@@ -4,9 +4,8 @@
 # test/analysis_options.yaml relaxes doc and API-shape rules for tests only.
 #
 # CI runs `dart analyze --fatal-infos`, so every enabled lint below is a gate,
-# not a suggestion. Rule names were validated against the Dart 3.13.5 linter
-# rule list on 2026-10-28; deprecated and experimental rules are deliberately
-# absent. Re-validate names when the SDK constraint moves.
+# not a suggestion. Rule names were checked against the official linter list
+# on 2026-11-29. Recheck for deprecated or experimental rules on SDK updates.
 
 include: package:lints/recommended.yaml
 

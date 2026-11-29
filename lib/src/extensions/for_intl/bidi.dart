@@ -1,5 +1,7 @@
-// These wrappers mirror the positional `bool` parameters of intl's `Bidi`
-// and `BidiFormatter` APIs on purpose, so calls translate one to one.
+// The public intl wrappers accept one positional bool. Dart 3.13 lints that
+// signature, while 3.14 lints only a second bool. Exempt the compatibility
+// comment below from linting until the minimum SDK reaches 3.14.
+// ignore: type=lint
 // ignore_for_file: avoid_positional_boolean_parameters
 
 import 'package:intl/intl.dart';
@@ -81,14 +83,14 @@ extension DHUBidiStringExtensions on String {
   bool detectRtlDirectionality({bool isHtml = false}) =>
       Bidi.detectRtlDirectionality(this, isHtml: isHtml);
 
-  /// Wraps the text with a `span` tag and sets the direction attribute (dir) based on the provided or estimated direction.
+  /// Formats the text for HTML, escaping it unless [isHtml] is true.
   ///
-  /// If [textDirection] is not provided, it estimates the text direction.
+  /// [textDirection] supplies both the text direction and its surrounding
+  /// context. With [resetDir], text ending in the opposite direction can
+  /// receive a trailing directionality mark.
   ///
-  /// If [isHtml] is false, the text is HTML-escaped.
-  ///
-  /// If [resetDir] is true and the overall directionality or the exit directionality of the text is opposite to the context directionality,
-  /// a trailing unicode BiDi mark matching the context directionality is appended (LRM or RLM).
+  /// To estimate the text direction in a left-to-right context, use
+  /// `textDirectionLTR.toBidiFormatter().wrapWithSpan(text)`.
   String wrapWithSpan({
     TextDirection textDirection = textDirectionUNKNOWN,
     bool isHtml = false,
@@ -102,14 +104,15 @@ extension DHUBidiStringExtensions on String {
     );
   }
 
-  /// Wraps the text with unicode BiDi formatting characters based on the provided or estimated direction.
+  /// Formats the text for plain-text output, preserving any HTML markup.
   ///
-  /// If [textDirection] is not provided, it estimates the text direction.
+  /// [textDirection] supplies both the text direction and its surrounding
+  /// context. With [resetDir], text ending in the opposite direction can
+  /// receive a trailing directionality mark. [isHtml] tells the formatter
+  /// to ignore markup when checking direction.
   ///
-  /// If [isHtml] is false, the text is HTML-escaped.
-  ///
-  /// If [resetDir] is true and the overall directionality or the exit directionality of the text is opposite to the context directionality,
-  /// a trailing unicode BiDi mark matching the context directionality is appended (LRM or RLM).
+  /// To estimate the text direction in a left-to-right context, use
+  /// `textDirectionLTR.toBidiFormatter().wrapWithUnicode(text)`.
   String wrapWithUnicode({
     TextDirection textDirection = textDirectionUNKNOWN,
     bool isHtml = false,
