@@ -51,14 +51,14 @@ Future<void> main() async {
   // quickly use normal date parsing via convert_object
   print('1997-08-12 00:00:00.000'.convert.toDateTime());
 
-  // parsing complex datetime formats.
+  // ISO dates parse directly. Enable format detection for English month names.
   const dateStr1 = '2024-06-09T15:30:00Z';
   const dateStr2 = 'June 9, 2024 3:30 PM';
   const dateStr3 = 'Tuesday, June 11th, 2024 at 2:15 PM';
 
   print(dateStr1.convert.toDateTime());
-  print(dateStr2.convert.toDateTime());
-  print(dateStr3.convert.toDateTime());
+  print(dateStr2.convert.toDateTime(autoDetectFormat: true, locale: 'en_US'));
+  print(dateStr3.convert.toDateTime(autoDetectFormat: true, locale: 'en_US'));
 
   const stringToConvert =
       '123Lorem-Ipsum_is_simply 12DummyText & of THE_PRINTING AND type_setting-industry.';
@@ -136,23 +136,16 @@ Future<void> main() async {
 
   // Example of using TimeUtils to measure execution duration of
   // a specific task. Works with both sync and async.
-  final executionDuration = await TimeUtils.executionDuration(() {
-    // measuring execution duration of generating 1 million list item 100 times;
-    for (var i = 0; i < 100; i++) {
-      List.generate(1000000, (index) => userMap);
-    }
-  });
-  print(
-    '1 Million list generated in: ${executionDuration.inMilliseconds} milliseconds',
-  );
+  void generateList() {
+    List.generate(10000, (index) => userMap);
+  }
+
+  final executionDuration = await TimeUtils.executionDuration(generateList);
+  print('Generated 10,000 entries in ${executionDuration.inMicroseconds} μs');
 
   // Example of comparing two tasks execution time using the TimeUtils class.
   final durations = await TimeUtils.compareExecutionTimes(
-    taskA: () {
-      for (var i = 0; i < 100; i++) {
-        List.generate(1000000, (index) => userMap);
-      }
-    },
+    taskA: generateList,
     taskB: () async => 100.millisecondsDelay(),
   );
 
@@ -170,18 +163,18 @@ Future<void> main() async {
   print('Result: $result');
 
   final httpDateTypeTestCases = {
-    'Thu, 30 Aug 2024 12:00:00 GMT': 'RFC-1123',
-    'Thursday, 30-Aug-24 12:00:00 GMT': 'RFC-850',
-    'Thu Aug 30 12:00:00 2024': 'ANSI C asctime()',
+    'Fri, 30 Aug 2024 12:00:00 GMT': 'RFC-1123',
+    'Friday, 30-Aug-24 12:00:00 GMT': 'RFC-850, unsupported by auto-detection',
+    'Fri Aug 30 12:00:00 2024': 'asctime, unsupported by auto-detection',
     'Invalid date string': 'Invalid',
     'Wed, 31 Feb 2024 12:00:00 GMT': 'Invalid date',
-    'Sun, 29 Feb 2024 12:00:00 GMT': 'RFC-1123 (Leap year)',
+    'Thu, 29 Feb 2024 12:00:00 GMT': 'RFC-1123 (Leap year)',
   };
 
   for (final entry in httpDateTypeTestCases.entries) {
     final dateStr = entry.key;
     final formatDescription = entry.value;
-    final parsedDate = dateStr.convert.tryToDateTime();
+    final parsedDate = dateStr.convert.tryToDateTime(autoDetectFormat: true);
 
     if (parsedDate != null) {
       print('Date string: "$dateStr" ($formatDescription)');

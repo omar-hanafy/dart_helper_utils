@@ -4,7 +4,7 @@ repository: https://github.com/omar-hanafy/dart_helper_utils
 homepage: https://github.com/omar-hanafy/dart_helper_utils
 issue_tracker: https://github.com/omar-hanafy/dart_helper_utils/issues
 documentation: https://pub.dev/documentation/dart_helper_utils/latest/
-version: 7.0.0
+version: 7.0.1
 
 topics:
   - utils
@@ -18,7 +18,7 @@ environment:
 
 dependencies:
   collection: ^1.19.1
-  convert_object: ^1.1.0
+  convert_object: ^1.1.2
   intl: ^0.20.2
   meta: ^1.17.0
   mime: ^2.0.0

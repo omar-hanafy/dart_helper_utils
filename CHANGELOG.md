@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 7.0.1
+
+- The package example now runs through its English and HTTP date examples.
+  It shows how to enable format detection, preserve AM/PM times, and handle
+  unsupported formats or invalid dates.
+- The re-exported `convert_object` now requires 1.1.2 or later in the 1.x line.
+  This brings fixes for ordinal dates and Roman numerals such as `XIV` to
+  consumers with older lockfiles. `Convert.toList<String>(map)` converts each
+  value to a string. Pass `[map]` to convert the whole map to one string.
+  [Full conversion changes](https://pub.dev/packages/convert_object/versions/1.1.2/changelog).
+- Clarify HTML escaping and direction handling in `wrapWithSpan` and
+  `wrapWithUnicode`.
+
 ## 7.0.0
 
 A correctness release. It moves to Dart 3.13.5 and stringo 3, fixes a set of

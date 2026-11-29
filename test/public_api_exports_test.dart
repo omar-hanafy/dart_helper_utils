@@ -3,6 +3,17 @@ import 'package:test/test.dart';
 
 void main() {
   group('public exports', () {
+    test('re-exports subtractive Roman numeral conversion', () {
+      expect(romanNumeralToInt('XIV'), 14);
+      expect(romanNumeralToInt('XIX'), 19);
+    });
+
+    test('converts map values or a whole map through the public import', () {
+      final record = {'id': 1, 'age': 2};
+      expect(Convert.toList<String>(record), ['1', '2']);
+      expect(Convert.toList<String>([record]), [record.toString()]);
+    });
+
     test('re-exports collection extensions and helpers', () {
       expect([1, 2, 3].firstOrNull, 1);
       expect(<int>[].firstOrNull, isNull);

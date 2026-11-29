@@ -43,11 +43,7 @@ jobs:
             exit 0
           fi
 
-          new_version=$(awk '/^version:/ {print $2; exit}' "$pubspec" | tr -d "\"'")
-          if [[ -z "$new_version" ]]; then
-            echo "Unable to read version from $pubspec."
-            exit 1
-          fi
+          new_version=$(bash tool/release_metadata.sh "$GITHUB_REF_NAME" "$RUNNER_TEMP/release-notes.md")
 
           if git cat-file -e "$before:$pubspec" 2>/dev/null; then
             old_version=$(git show "$before:$pubspec" | awk '/^version:/ {print $2; exit}' | tr -d "\"'")
@@ -61,21 +57,8 @@ jobs:
             exit 0
           fi
 
-          stable_pattern='^[0-9]+\.[0-9]+\.[0-9]+(\+[0-9A-Za-z.-]+)?$'
-          prerelease_pattern='^[0-9]+\.[0-9]+\.[0-9]+-[0-9A-Za-z.-]+(\+[0-9A-Za-z.-]+)?$'
-
-          if [[ "${GITHUB_REF_NAME}" == 'main' && ! "$new_version" =~ $stable_pattern ]]; then
-            echo "main requires a stable semantic version, got $new_version."
-            exit 1
-          fi
-          if [[ "${GITHUB_REF_NAME}" == 'dev' && ! "$new_version" =~ $prerelease_pattern ]]; then
-            echo "dev requires a prerelease semantic version, got $new_version."
-            exit 1
-          fi
-
           {
             echo 'changed=true'
-            echo "value=$new_version"
             echo "tag=dart_helper_utils-v$new_version"
           } >> "$GITHUB_OUTPUT"
 
@@ -116,7 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           tag="$RELEASE_TAG"
-          args=("$tag" --verify-tag --generate-notes --target "$GITHUB_SHA")
+          args=("$tag" --verify-tag --notes-file "$RUNNER_TEMP/release-notes.md" --target "$GITHUB_SHA")
           if [[ "${GITHUB_REF_NAME}" == 'dev' ]]; then
             args+=(--prerelease)
           fi
